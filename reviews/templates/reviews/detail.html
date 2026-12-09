@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ review.title }} | Reviews de periféricos{% endblock %}
+
+{% block content %}
+  <a class="back-link" href="{% url 'review-list' %}">Voltar às reviews</a>
+
+  <article>
+    <header class="review-content">
+      <p><span class="tag">{{ review.get_tag_display }}</span></p>
+      <h1>{{ review.title }}</h1>
+      <p class="review-meta">
+        <span>{{ review.product_name }}</span>
+        {% if review.brand %}<span>{{ review.brand }}</span>{% endif %}
+        {% if review.model %}<span>{{ review.model }}</span>{% endif %}
+        <span>{{ review.category.name }}</span>
+      </p>
+      {% if review.usage_period %}
+        <p>Período de uso: {{ review.usage_period }}</p>
+      {% endif %}
+      <p class="review-dates">
+        <span>Criada em {{ review.created_at|date:"j F Y" }}</span>
+        {% if review.edited_at %}
+          <span>Editada em {{ review.edited_at|date:"j F Y" }}</span>
+        {% endif %}
+      </p>
+    </header>
+
+    <section class="scores" aria-labelledby="scores-heading">
+      <h2 id="scores-heading">Notas por aspecto</h2>
+      <ul>
+        {% for rating in review.ratings.all %}
+          <li class="score">
+            <span>{{ rating.aspect.name }}</span>
+            <strong>{{ rating.score|floatformat:"-1" }}/10</strong>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="review-content" aria-labelledby="review-text-heading">
+      <h2 id="review-text-heading">Sobre o produto</h2>
+      <div>{{ review.content|linebreaksbr }}</div>
+    </section>
+  </article>
+{% endblock %}

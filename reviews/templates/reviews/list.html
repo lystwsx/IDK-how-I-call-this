@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Reviews de periféricos{% endblock %}
+
+{% block content %}
+  <h1>Reviews de periféricos</h1>
+  <p>Pesquise avaliações por produto ou refine por categoria, tipo, período e nota.</p>
+
+  <form class="filters" method="get" action="{% url 'review-list' %}">
+    {% if filter_form.errors %}
+      <div class="filter-error" role="alert">
+        <p>Confira os filtros informados. Nenhum filtro inválido foi aplicado.</p>
+        {{ filter_form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <div class="field">
+      {{ filter_form.q.label_tag }}
+      {{ filter_form.q }}
+      {{ filter_form.q.errors }}
+    </div>
+    <div class="field">
+      {{ filter_form.category.label_tag }}
+      {{ filter_form.category }}
+      {{ filter_form.category.errors }}
+    </div>
+    <div class="field">
+      {{ filter_form.tag.label_tag }}
+      {{ filter_form.tag }}
+      {{ filter_form.tag.errors }}
+    </div>
+    <div class="field">
+      {{ filter_form.created_after.label_tag }}
+      {{ filter_form.created_after }}
+      {{ filter_form.created_after.errors }}
+    </div>
+    <div class="field">
+      {{ filter_form.created_before.label_tag }}
+      {{ filter_form.created_before }}
+      {{ filter_form.created_before.errors }}
+    </div>
+    <div class="field">
+      {{ filter_form.aspect.label_tag }}
+      {{ filter_form.aspect }}
+      {{ filter_form.aspect.errors }}
+    </div>
+    <div class="field">
+      {{ filter_form.score_min.label_tag }}
+      {{ filter_form.score_min }}
+      {{ filter_form.score_min.errors }}
+    </div>
+    <div class="field">
+      {{ filter_form.score_max.label_tag }}
+      {{ filter_form.score_max }}
+      {{ filter_form.score_max.errors }}
+    </div>
+    <div class="field">
+      {{ filter_form.sort.label_tag }}
+      {{ filter_form.sort }}
+      {{ filter_form.sort.errors }}
+    </div>
+    <div class="filter-actions">
+      <button type="submit">Filtrar reviews</button>
+      {% if filters_active %}
+        <a href="{% url 'review-list' %}">Limpar filtros</a>
+      {% endif %}
+    </div>
+  </form>
+
+  <section aria-labelledby="results-heading">
+    <h2 id="results-heading">Reviews publicadas</h2>
+    {% if reviews %}
+      <ul class="review-list">
+        {% for review in reviews %}
+          <li class="review-card">
+            <h2>
+              <a href="{% url 'review-detail' review.pk %}">{{ review.title }}</a>
+            </h2>
+            <p class="review-meta">
+              <span>{{ review.product_name }}</span>
+              {% if review.brand %}<span>{{ review.brand }}</span>{% endif %}
+              {% if review.model %}<span>{{ review.model }}</span>{% endif %}
+              <span>{{ review.category.name }}</span>
+            </p>
+            <p><span class="tag">{{ review.get_tag_display }}</span></p>
+            <p>{{ review.content|truncatewords:35 }}</p>
+            <p class="review-dates">
+              <span>Criada em {{ review.created_at|date:"j F Y" }}</span>
+              {% if review.edited_at %}
+                <span>Editada em {{ review.edited_at|date:"j F Y" }}</span>
+              {% endif %}
+            </p>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p role="status">Nenhuma review corresponde à busca. Tente alterar ou limpar os filtros.</p>
+    {% endif %}
+  </section>
+{% endblock %}

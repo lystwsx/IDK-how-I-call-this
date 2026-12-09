@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Reviews independentes de periféricos.">
+  <title>{% block title %}Reviews de periféricos{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'reviews/css/site.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'review-list' %}">Reviews de periféricos</a>
+    <p>Avaliações de equipamentos para o seu setup</p>
+  </header>
+  <main class="page">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <p>Reviews independentes de periféricos.</p>
+  </footer>
+</body>
+</html>

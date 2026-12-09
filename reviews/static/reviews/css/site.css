@@ -1,0 +1,180 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #20242b;
+  background: #f5f6f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.55;
+}
+
+a {
+  color: #174ea6;
+}
+
+a:hover {
+  color: #102f67;
+}
+
+.site-header,
+.site-footer {
+  background: #17212f;
+  color: #f7f8fa;
+  padding: 1rem max(1rem, calc((100% - 68rem) / 2));
+}
+
+.site-header p,
+.site-footer p {
+  margin: 0.25rem 0 0;
+}
+
+.brand {
+  color: inherit;
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page {
+  margin: 0 auto;
+  max-width: 68rem;
+  min-height: 70vh;
+  padding: 2rem 1rem 3rem;
+}
+
+.filters,
+.review-card,
+.review-content,
+.scores {
+  background: #fff;
+  border: 1px solid #dce0e6;
+  border-radius: 0.65rem;
+  padding: 1rem;
+}
+
+.filters {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  margin: 1.5rem 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+input,
+select,
+button {
+  border: 1px solid #aeb6c2;
+  border-radius: 0.35rem;
+  font: inherit;
+  min-height: 2.6rem;
+  padding: 0.45rem 0.6rem;
+}
+
+button {
+  align-self: end;
+  background: #174ea6;
+  border-color: #174ea6;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #102f67;
+}
+
+.filter-actions {
+  align-items: end;
+  display: flex;
+  gap: 1rem;
+}
+
+.filter-error,
+.form-errors {
+  color: #9c2020;
+  grid-column: 1 / -1;
+}
+
+.errorlist {
+  color: #9c2020;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.review-list {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.review-card h2 {
+  margin-top: 0;
+}
+
+.review-meta,
+.review-dates {
+  color: #4b5563;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+
+.tag {
+  background: #e8eef8;
+  border-radius: 999px;
+  color: #173c70;
+  display: inline-block;
+  font-size: 0.9rem;
+  padding: 0.15rem 0.65rem;
+}
+
+.scores {
+  margin: 1.25rem 0;
+}
+
+.scores ul {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.score {
+  border-bottom: 1px solid #e4e7ec;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.45rem 0;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 36rem) {
+  .page {
+    padding-top: 1.25rem;
+  }
+
+  .filter-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
